@@ -27,8 +27,9 @@ async function main(){
 
   // upload image
   const form = new FormData()
-  const file = fs.createReadStream(imgPath)
-  form.append('image', file)
+  // Read file into a Buffer and append as a Blob to ensure multipart is well-formed
+  const buf = fs.readFileSync(imgPath)
+  form.append('image', new Blob([buf]), 'test-upload.jpg')
   const upload = await fetch(`${BASE}/api/products/${id}/image`, { method: 'POST', headers: { 'Authorization': AUTH }, body: form })
   const uploadJson = await upload.json()
   console.log('upload status', upload.status, uploadJson)
