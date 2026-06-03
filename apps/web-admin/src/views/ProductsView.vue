@@ -141,6 +141,17 @@
                   >
                     Vender
                   </button>
+                  <button
+                    class="inline-flex items-center gap-2 px-3 py-1 bg-sky-600 hover:bg-sky-500 text-white rounded text-sm"
+                    type="button"
+                    @click="showProductBarcode(product)"
+                  >
+                    Etiqueta
+                  </button>
+                  <label class="inline-flex items-center gap-2 px-3 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-sm cursor-pointer">
+                    Imagen
+                    <input type="file" accept="image/*" class="hidden" @change="uploadImageForRow($event, product.id)" />
+                  </label>
                 </div>
               </td>
             </tr>
@@ -302,6 +313,7 @@ import {
   updateProduct,
   sellProduct,
   uploadProductImage
+  , getProductBarcode
 } from '../services/productsService'
 import JsBarcode from 'jsbarcode'
 import { Html5Qrcode } from 'html5-qrcode'
@@ -351,6 +363,7 @@ const form = ref({ ...defaultForm })
 
 const showBarcode = ref(false)
 const barcodeSvg = ref<SVGSVGElement | null>(null)
+const barcodeImageUrl = ref<string | null>(null)
 const pendingImageFile = ref<File | null>(null)
 const showScanner = ref(false)
 const scannerInstance: any = ref(null)
@@ -395,6 +408,41 @@ function printBarcode() {
   w.document.write(`<html><body>${svgHtml}</body></html>`)
   w.document.close()
   w.print()
+}
+
+function printBarcodeImage() {
+  if (!barcodeImageUrl.value) return
+  const w = window.open('', '_blank')
+  if (!w) return
+  w.document.write(`<html><body><img src="${barcodeImageUrl.value}"/></body></html>`)
+  w.document.close()
+  w.print()
+}
+
+async function showProductBarcode(product: ProductRow) {
+  try {
+    const blob = await getProductBarcode(product.id)
+    const url = URL.createObjectURL(blob)
+    barcodeImageUrl.value = url
+    showBarcode.value = true
+  } catch (e) {
+    console.error('Failed to fetch barcode', e)
+    alert('No se pudo obtener la etiqueta')
+  }
+}
+
+async function uploadImageForRow(e: Event, productId: number) {
+  const input = e.target as HTMLInputElement
+  if (!input.files || input.files.length === 0) return
+  const file = input.files[0]
+  try {
+    const resp = await uploadProductImage(productId, file)
+    await loadProducts()
+    alert('Imagen subida')
+  } catch (err) {
+    console.error('Row image upload failed', err)
+    alert('No se pudo subir la imagen')
+  }
 }
 
 function openScanner() {

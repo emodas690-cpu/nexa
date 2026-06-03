@@ -75,6 +75,12 @@ export async function uploadProductImage(id: number, file: File): Promise<{ imag
   return resp.json()
 }
 
+export async function getProductBarcode(id: number): Promise<Blob> {
+  const resp = await fetch(`/api/products/${id}/barcode`)
+  if (!resp.ok) throw new Error('Failed to get barcode')
+  return resp.blob()
+}
+
 export function deleteProduct(id: number): Promise<void> {
   return del<void>(`/products/${id}`)
 }
