@@ -15,6 +15,13 @@
           @click="openModal()"
         >
           <Plus class="w-4 h-4" />
+                  <button
+                    class="inline-flex items-center gap-2 px-3 py-1 bg-sky-600 hover:bg-sky-500 text-white rounded text-sm"
+                    type="button"
+                    @click="confirmAndShowProductBarcode(product)"
+                  >
+                    Etiqueta
+                  </button>
           Nuevo producto
         </button>
         <button v-if="authStore.canManageProducts" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded shadow" type="button" @click="openScanner">
@@ -22,7 +29,11 @@
         </button>
       </div>
     </div>
-    <div v-if="showScanner" class="fixed inset-0 z-70 flex items-center justify-center bg-black/60 px-4">
+                  <label class="inline-flex items-center gap-2 px-3 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-sm cursor-pointer">
+                    Imagen
+                    <input type="file" accept="image/*" class="hidden" @change="uploadImageForRow($event, product.id)" />
+                  </label>
+                </div>
       <div class="w-full max-w-md bg-gray-900 rounded shadow-lg p-6">
         <div class="flex justify-between items-center mb-4">
           <h3 class="text-lg text-white">Escáner de código de barras</h3>
@@ -439,6 +450,11 @@ async function showProductBarcode(product: ProductRow) {
   }
 }
 
+function confirmAndShowProductBarcode(product: ProductRow) {
+  if (!confirm(`Generar etiqueta para ${product.name}?`)) return
+  void showProductBarcode(product)
+}
+
 async function uploadImageForRow(e: Event, productId: number) {
   const input = e.target as HTMLInputElement
   if (!input.files || input.files.length === 0) return
@@ -446,6 +462,10 @@ async function uploadImageForRow(e: Event, productId: number) {
   try {
     const resp = await uploadProductImage(productId, file)
     await loadProducts()
+    // if currently editing this product, update the modal form imageUrl
+    if (editingProductId.value === productId) {
+      form.value.imageUrl = resp.imageUrl
+    }
     alert('Imagen subida')
   } catch (err) {
     console.error('Row image upload failed', err)
