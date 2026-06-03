@@ -1,0 +1,7 @@
+{
+  "watch": ["server.ts", "src", "prisma/schema.prisma", "scripts"],
+  "ignore": ["dist/**", "logs/**", "node_modules/**", "prisma/data/**", "prisma/migrations/**", "uploads/**"],
+  "ext": "ts,json",
+  "legacyWatch": true,
+  "exec": "node -r ts-node/register/transpile-only server.ts"
+}

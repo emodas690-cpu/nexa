@@ -1,0 +1,20 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "C:\\Users\\CASAS BAHIA\\Documents\\NEXA\\backend\\logs\\requests\\.5f33e96064d5b1c6f0989f62269425d787d9cc8d-audit.json",
+    "files": [
+        {
+            "date": 1780237152226,
+            "name": "C:\\Users\\CASAS BAHIA\\Documents\\NEXA\\backend\\logs\\requests\\request-2026-05-31.log",
+            "hash": "2c38de272a0f034321582032db07277bc0fdb463aaa7b7c6521f80bc85fe5b9e"
+        },
+        {
+            "date": 1780283486688,
+            "name": "C:\\Users\\CASAS BAHIA\\Documents\\NEXA\\backend\\logs\\requests\\request-2026-06-01.log",
+            "hash": "5f6452e3d0510c9bb5c7d71bb98bb91fd920f666a000ba999a543ff8f27b9699"
+        }
+    ],
+    "hashType": "sha256"
+}

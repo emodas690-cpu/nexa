@@ -1,0 +1,41 @@
+{
+  "3": {
+    "provider": "gemini",
+    "name": "NEXA Bot",
+    "tone": "Profesional y amable",
+    "mainPrompt": "Eres un asistente virtual profesional del negocio NEXA. Tu función es responder a clientes desde el chat web de forma clara, amable y útil.",
+    "welcomeMessage": "Hola, ¿en qué puedo ayudarte hoy?",
+    "fallbackMessage": "Lo siento, no tengo suficiente información para responder esa pregunta.",
+    "model": "gemini-2.5-flash",
+    "temperature": 0.7,
+    "canAccessInventory": true,
+    "canAccessPrices": true,
+    "canRecommendProducts": true
+  },
+  "4": {
+    "provider": "gemini",
+    "name": "Agente Smoke",
+    "tone": "Amable",
+    "mainPrompt": "Responde con claridad.",
+    "welcomeMessage": "Hola",
+    "fallbackMessage": "Fallback",
+    "model": "gemini-2.5-flash",
+    "temperature": 0.6,
+    "canAccessInventory": true,
+    "canAccessPrices": false,
+    "canRecommendProducts": true
+  },
+  "5": {
+    "provider": "gemini",
+    "name": "Widget Agent",
+    "tone": "Amable",
+    "mainPrompt": "Responde con claridad.",
+    "welcomeMessage": "Hola",
+    "fallbackMessage": "Widget fallback ok",
+    "model": "gemini-2.5-flash",
+    "temperature": 0.6,
+    "canAccessInventory": true,
+    "canAccessPrices": true,
+    "canRecommendProducts": true
+  }
+}

@@ -1,0 +1,3 @@
+Documento de prueba para upload desde UI.
+Generado por la prueba automática.
+Fecha: 2026-05-30

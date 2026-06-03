@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "/Users/alexisjcr7/Documents/New project/NEXA/backend/logs/errors/.32891a96c86cf3c6223989bb1c32e9d2f0c151d3-audit.json",
+    "files": [
+        {
+            "date": 1780285359118,
+            "name": "/Users/alexisjcr7/Documents/New project/NEXA/backend/logs/errors/error-2026-06-01.log",
+            "hash": "14b32488c63af33a5a64d0f739a1041aa7fd255c0380707c47819bbda2832428"
+        }
+    ],
+    "hashType": "sha256"
+}

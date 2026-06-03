@@ -1,0 +1,152 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Business {
+  id                 Int                    @id @default(autoincrement())
+  publicId           String?                @unique @default(uuid())
+  name               String
+  email              String?                @unique
+  phone              String?
+  address            String?
+  hours              String?
+  createdAt          DateTime               @default(now())
+  users              User[]
+  categories         Category[]
+  products           Product[]
+  stockMovements     StockMovement[]
+  conversations      Conversation[]
+  widgetSetting      WidgetSetting?
+  knowledgeDocuments KnowledgeDocument[]
+
+  @@index([email])
+}
+
+model WidgetSetting {
+  id             Int      @id @default(autoincrement())
+  business       Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  businessId     Int      @unique
+  primaryColor   String   @default("#4F46E5")
+  position       String   @default("right")
+  initialMessage String   @default("Hola, soy el asistente de NEXA. ¿En qué puedo ayudarte hoy?")
+  title          String   @default("Asistente NEXA")
+  agentName      String   @default("NEXA")
+  showBranding   Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([businessId])
+}
+
+model Conversation {
+  id             Int                  @id @default(autoincrement())
+  business       Business             @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  businessId     Int
+  sessionId      String?              @unique
+  visitorName    String?
+  visitorEmail   String?
+  status         ConversationStatus   @default(OPEN)
+  requiresHuman  Boolean              @default(false)
+  messages       ConversationMessage[]
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+
+  @@index([businessId])
+  @@index([sessionId])
+}
+
+model ConversationMessage {
+  id             Int          @id @default(autoincrement())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  conversationId Int
+  sender         String
+  text           String
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId])
+}
+
+enum ConversationStatus {
+  OPEN
+  PENDING
+  CLOSED
+}
+
+model Category {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  business    Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  businessId  Int
+  products    Product[]
+  createdAt   DateTime @default(now())
+
+  @@index([businessId])
+}
+
+model Product {
+  id             Int       @id @default(autoincrement())
+  name           String
+  sku            String?
+  description    String?
+  price          Float
+  inventory      Int       @default(0)
+  category       Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  categoryId     Int?
+  business       Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  businessId     Int
+  createdAt      DateTime  @default(now())
+  stockMovements StockMovement[]
+
+  @@index([businessId])
+  @@index([categoryId])
+}
+
+model StockMovement {
+  id            Int      @id @default(autoincrement())
+  product       Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId     Int
+  change        Int
+  previousStock Int
+  newStock      Int
+  reason        String?
+  createdAt     DateTime @default(now())
+  business      Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  businessId    Int
+
+  @@index([businessId])
+  @@index([productId])
+}
+
+model User {
+  id         Int      @id @default(autoincrement())
+  email      String   @unique
+  password   String
+  role       String   @default("ADMIN")
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  businessId Int
+  createdAt  DateTime @default(now())
+
+  @@index([businessId])
+}
+
+model KnowledgeDocument {
+  id         Int      @id @default(autoincrement())
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  businessId Int
+  title      String
+  type       String
+  status     String
+  fileName   String
+  storedName String
+  notes      String?
+  url        String?
+  createdAt  DateTime @default(now())
+
+  @@index([businessId])
+}

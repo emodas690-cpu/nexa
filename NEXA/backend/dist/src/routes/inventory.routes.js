@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.inventoryRouter = void 0;
+const express_1 = require("express");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const inventory_controller_1 = require("../controllers/inventory.controller");
+const inventoryRouter = (0, express_1.Router)();
+exports.inventoryRouter = inventoryRouter;
+inventoryRouter.use(auth_middleware_1.authenticate);
+inventoryRouter.get('/movements', inventory_controller_1.listMovements);
+inventoryRouter.post('/movements', inventory_controller_1.createMovement);

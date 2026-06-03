@@ -1,0 +1,1 @@
+{"version":3,"file":"stockMovementsService.js","sourceRoot":"","sources":["stockMovementsService.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,GAAG,EAAE,IAAI,EAAE,MAAM,cAAc,CAAA;AAuBxC,MAAM,UAAU,YAAY;IAC1B,OAAO,GAAG,CAAa,sBAAsB,CAAC,CAAA;AAChD,CAAC;AAED,MAAM,UAAU,cAAc,CAAC,OAA4B;IACzD,OAAO,IAAI,CAAW,sBAAsB,EAAE,OAAO,CAAC,CAAA;AACxD,CAAC"}

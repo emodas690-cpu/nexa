@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "strict": true,
+    "types": ["node"],
+    "composite": true,
+    "declaration": false
+  },
+  "include": ["vite.config.ts"]
+}

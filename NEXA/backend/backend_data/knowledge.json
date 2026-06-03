@@ -1,0 +1,16 @@
+{
+  "nextId": 2,
+  "items": [
+    {
+      "id": 1,
+      "businessId": 4,
+      "title": "PruebaCurl",
+      "type": "Manual",
+      "status": "Publicado",
+      "fileName": "sample.pdf",
+      "storedFileName": "doc-1780180614352-1.pdf",
+      "notes": "upload via curl.exe",
+      "createdAt": "2026-05-30T22:36:54.354Z"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.productRouter = void 0;
+const express_1 = require("express");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const product_controller_1 = require("../controllers/product.controller");
+const productRouter = (0, express_1.Router)();
+exports.productRouter = productRouter;
+productRouter.use(auth_middleware_1.authenticate);
+productRouter.get('/', product_controller_1.listProducts);
+productRouter.post('/', product_controller_1.createProduct);
+productRouter.get('/:id', product_controller_1.getProduct);
+productRouter.put('/:id', product_controller_1.updateProduct);
+productRouter.delete('/:id', product_controller_1.deleteProduct);

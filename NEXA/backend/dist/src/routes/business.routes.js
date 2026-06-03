@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.businessRouter = void 0;
+const express_1 = require("express");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const business_controller_1 = require("../controllers/business.controller");
+const businessRouter = (0, express_1.Router)();
+exports.businessRouter = businessRouter;
+businessRouter.get('/', auth_middleware_1.authenticate, business_controller_1.getBusiness);
+businessRouter.put('/', auth_middleware_1.authenticate, business_controller_1.updateBusiness);

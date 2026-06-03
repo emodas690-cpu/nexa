@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="connect-src http://localhost:4001;">
+    <title>Prueba Widget NEXA</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 2rem; background: #f5f5f5; }
+        code { background: #e2e8f0; padding: 0.2rem 0.4rem; border-radius: 0.25rem; }
+    </style>
+</head>
+<body>
+    <h1>Prueba Widget NEXA</h1>
+    <p>Envía mensajes al asistente y verifica que el backend responde.</p>
+    <p>📍 Backend esperado: <code>http://localhost:4001</code></p>
+    <p>🎨 El chat aparecerá en la esquina inferior derecha.</p>
+
+    <script 
+        src="/apps/widget/dist/widget.js"
+        data-business-id="demo-business"
+        data-api-url="http://localhost:4001"
+        data-primary-color="#4F46E5"
+        data-position="right"
+        data-initial-message="Hola, soy NEXA. ¿En qué puedo ayudarte hoy?"
+        data-agent-name="NEXA"
+        data-show-branding="true"
+    ></script>
+
+    <footer style="margin-top: 2rem; font-size: 0.85rem; color: #475569;">
+        ⚙️ Asegúrate de que el backend esté corriendo: <code>cd backend && pnpm dev</code><br>
+        🔄 Si el chat no aparece, recarga con <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> para evitar caché.
+    </footer>
+</body>
+</html>

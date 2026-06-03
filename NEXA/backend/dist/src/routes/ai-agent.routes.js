@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.aiAgentRouter = void 0;
+const express_1 = require("express");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const aiAgent_controller_1 = require("../controllers/aiAgent.controller");
+const aiAgentRouter = (0, express_1.Router)();
+exports.aiAgentRouter = aiAgentRouter;
+aiAgentRouter.get('/', auth_middleware_1.authenticate, aiAgent_controller_1.getAIAgentConfig);
+aiAgentRouter.put('/', auth_middleware_1.authenticate, aiAgent_controller_1.updateAIAgentConfig);

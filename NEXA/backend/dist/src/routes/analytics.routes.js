@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.analyticsRouter = void 0;
+const express_1 = require("express");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const analytics_controller_1 = require("../controllers/analytics.controller");
+const analyticsRouter = (0, express_1.Router)();
+exports.analyticsRouter = analyticsRouter;
+analyticsRouter.get('/dashboard', auth_middleware_1.authenticate, analytics_controller_1.getAnalyticsDashboard);
+analyticsRouter.get('/questions', auth_middleware_1.authenticate, analytics_controller_1.getAnalyticsQuestions);
+analyticsRouter.get('/products', auth_middleware_1.authenticate, analytics_controller_1.getAnalyticsProducts);
