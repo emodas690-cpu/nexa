@@ -291,10 +291,18 @@
           <button class="text-gray-300" @click="showBarcode = false">×</button>
         </div>
         <div class="flex flex-col items-center gap-4">
-          <svg ref="barcodeSvg"></svg>
-          <div class="flex gap-3">
-            <button class="px-4 py-2 bg-gray-700 text-white rounded" type="button" @click="printBarcode">Imprimir</button>
-          </div>
+          <template v-if="barcodeImageUrl">
+            <img :src="barcodeImageUrl" alt="Etiqueta" class="max-h-64" />
+            <div class="flex gap-3">
+              <button class="px-4 py-2 bg-gray-700 text-white rounded" type="button" @click="printBarcodeImage">Imprimir</button>
+            </div>
+          </template>
+          <template v-else>
+            <svg ref="barcodeSvg"></svg>
+            <div class="flex gap-3">
+              <button class="px-4 py-2 bg-gray-700 text-white rounded" type="button" @click="printBarcode">Imprimir</button>
+            </div>
+          </template>
         </div>
       </div>
     </div>

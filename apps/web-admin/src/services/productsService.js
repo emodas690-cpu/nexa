@@ -28,4 +28,11 @@ export async function uploadProductImage(id, file) {
         throw new Error('Upload failed');
     return resp.json();
 }
+
+export async function getProductBarcode(id) {
+    const resp = await fetch(`/api/products/${id}/barcode`);
+    if (!resp.ok)
+        throw new Error('Failed to get barcode');
+    return resp.blob();
+}
 //# sourceMappingURL=productsService.js.map
