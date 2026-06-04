@@ -1,15 +1,15 @@
 ﻿<template>
-  <div class="app-layout min-h-screen grid lg:grid-cols-[18rem_1fr]">
-    <aside class="sidebar p-6">
+  <div :class="['app-layout min-h-screen grid', { 'sidebar-collapsed': isCollapsed }]" >
+    <aside class="sidebar glass-card">
       <div class="sidebar-brand mb-8">
         <div class="brand-mark">NEXA</div>
         <p class="brand-text">Panel administrativo</p>
       </div>
 
-      <nav class="sidebar-nav space-y-3">
-        <RouterLink v-for="item in filteredMenu" :key="item.name" :to="item.to" class="nav-link" active-class="active">
+      <nav class="sidebar-nav">
+        <RouterLink v-for="item in filteredMenu" :key="item.name" :to="item.to" class="nav-link" active-class="active" :title="isCollapsed ? item.label : ''">
           <component :is="item.icon" class="nav-icon" />
-          <span>{{ item.label }}</span>
+          <span class="nav-label">{{ item.label }}</span>
         </RouterLink>
       </nav>
 
@@ -18,12 +18,17 @@
       </div>
     </aside>
 
-    <div class="layout-main p-6">
-      <header class="layout-header glass-panel mb-6 flex flex-col gap-4 p-6 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <p class="text-xs uppercase tracking-[0.35em] text-slate-500">Bienvenido</p>
-          <h1 class="mt-3 text-3xl font-extrabold text-white">{{ pageTitle }}</h1>
-          <p v-if="authStore.user" class="mt-2 text-slate-300">{{ authStore.user.business.name }} · {{ authStore.user.email }}</p>
+    <div class="layout-main">
+      <header class="layout-header glass-panel mb-6 p-4 lg:p-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between glass-card">
+        <div class="flex items-center gap-4">
+          <button @click="toggleSidebar" :aria-pressed="isCollapsed" class="hamburger-button glass-button" type="button" aria-label="Toggle sidebar">
+            <Menu class="w-5 h-5" />
+          </button>
+          <div>
+            <p class="text-xs uppercase tracking-[0.35em] text-slate-500">Bienvenido</p>
+            <h1 class="mt-3 text-3xl font-extrabold text-white">{{ pageTitle }}</h1>
+            <p v-if="authStore.user" class="mt-2 text-slate-300">{{ authStore.user.business.name }} · {{ authStore.user.email }}</p>
+          </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
@@ -76,6 +81,28 @@ const menu = [
 ]
 
 const filteredMenu = computed(() => menu.filter((item) => item.roles.includes(authStore.role)))
+import { ref, watch, onMounted } from 'vue'
+import { Menu } from 'lucide-vue-next'
+
+const isCollapsed = ref(false)
+
+onMounted(() => {
+  try {
+    const stored = localStorage.getItem('nexa.sidebarCollapsed')
+    isCollapsed.value = stored === 'true'
+  } catch (e) {
+    // ignore
+  }
+})
+
+function toggleSidebar() {
+  isCollapsed.value = !isCollapsed.value
+}
+
+watch(isCollapsed, (val) => {
+  try { localStorage.setItem('nexa.sidebarCollapsed', val ? 'true' : 'false') } catch (e) {}
+})
+
 </script>
 
 <style scoped>
@@ -89,21 +116,33 @@ const filteredMenu = computed(() => menu.filter((item) => item.roles.includes(au
   flex-direction: column;
   gap: 1.5rem;
   min-height: 100vh;
-  background: rgba(15, 23, 42, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(18px);
+  --sidebar-width: 260px;
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-height: 100vh;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  background-color: rgba(11,14,26,0.62);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.02), 0 8px 30px rgba(2,6,23,0.6);
+  transition: width 220ms ease, padding 220ms ease;
 }
 
 .sidebar-brand {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  padding: 1rem 1.25rem;
 }
 
 .brand-mark {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 800;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: #ffffff;
 }
@@ -116,18 +155,20 @@ const filteredMenu = computed(() => menu.filter((item) => item.roles.includes(au
 .sidebar-nav {
   display: flex;
   flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.5rem 0.5rem 1rem 0.5rem;
 }
 
 .nav-link {
   display: inline-flex;
   align-items: center;
   gap: 0.85rem;
-  padding: 0.95rem 1rem;
+  padding: 0.7rem 0.9rem;
   border-radius: 1.25rem;
   color: #cbd5e1;
   background: rgba(15, 23, 42, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.18s ease, color 0.18s ease, justify-content 180ms ease;
 }
 
 .nav-link:hover,
@@ -141,6 +182,46 @@ const filteredMenu = computed(() => menu.filter((item) => item.roles.includes(au
   height: 1.3rem;
   color: #60a5fa;
 }
+
+/* collapsed state */
+.sidebar-collapsed {
+  --sidebar-width: 70px;
+}
+
+.sidebar-collapsed .sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  padding: 0.75rem 0.4rem;
+}
+
+.sidebar-collapsed .brand-text,
+.sidebar-collapsed .nav-label {
+  display: none;
+  opacity: 0;
+}
+
+.sidebar-collapsed .nav-link {
+  justify-content: center;
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+}
+
+.hamburger-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.03);
+  color: #e6eefc;
+}
+
+.glass-button {
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.hamburger-button:hover { transform: translateY(-1px) }
 
 .sidebar-footer {
   margin-top: auto;
