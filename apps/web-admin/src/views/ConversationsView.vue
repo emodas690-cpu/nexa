@@ -37,7 +37,12 @@
             </td>
             <td>
               <span :class="['human-badge', conversation.requiresHuman ? 'active' : 'inactive']">
-                {{ conversation.requiresHuman ? '✓ Sí' : '—' }}
+                <template v-if="conversation.requiresHuman">
+                  <Check class="w-4 h-4 mr-1 inline-block" /> Sí
+                </template>
+                <template v-else>
+                  <Minus class="w-4 h-4 mr-1 inline-block" /> No
+                </template>
               </span>
             </td>
             <td>{{ formatDate(conversation.createdAt) }}</td>
@@ -83,7 +88,7 @@
         </div>
 
         <div v-if="selectedConversation.requiresHuman" class="human-flag">
-          ⚠️ Este visitante solicitó hablar con un asesor humano.
+          <AlertTriangle class="inline-block w-5 h-5 mr-2" /> Este visitante solicitó hablar con un asesor humano.
         </div>
       </div>
     </div>
@@ -92,6 +97,7 @@
 
 <script setup lang="ts">
 import { computed, ref, onMounted } from 'vue'
+import { Check, Minus, AlertTriangle } from 'lucide-vue-next'
 import { useAuthStore } from '../stores/auth'
 import { getConversations, type Conversation, type PaginatedConversations } from '../services/conversationsService'
 
